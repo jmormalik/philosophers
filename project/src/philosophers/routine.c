@@ -30,6 +30,8 @@ void	eat(t_philo *philo)
 	pthread_mutex_unlock(&philo->l_t);
 	print_state(philo, "is eating");
 	ph_delay(philo, philo->rule->time_to_eat);
+	pthread_mutex_unlock(philo->right);
+	pthread_mutex_unlock(philo->left);
 }
 
 void	right_left(t_philo *philo, int sign)
@@ -48,8 +50,6 @@ void	right_left(t_philo *philo, int sign)
 		pthread_mutex_lock(philo->right);
 		print_state(philo, "has taken a fork");
 	}
-	pthread_mutex_unlock(philo->right);
-	pthread_mutex_unlock(philo->left);
 }
 
 static void	dining_etiquette(t_philo *philo)
