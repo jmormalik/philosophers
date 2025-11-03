@@ -19,7 +19,7 @@ void	print_die(t_philo *philo, int num)
 	timestamp = get_time() - philo->rule->start_time;
 	philo->rule->die_sign = 1;
 	pthread_mutex_lock(&philo->rule->p_m);
-	printf("%ld %d died\n", timestamp, num);
+	printf("%ld %d died\n", timestamp, num + 1);
 	pthread_mutex_unlock(&philo->rule->p_m);
 }
 
@@ -28,12 +28,14 @@ void	print_state(t_philo *philo, const char *msg)
 	long	timestamp;
 
 	pthread_mutex_lock(&philo->rule->d_m);
-	pthread_mutex_lock(&philo->rule->p_m);
 	if (!philo->rule->die_sign)
 	{
+		pthread_mutex_unlock(&philo->rule->d_m);
 		timestamp = get_time() - philo->rule->start_time;
-		printf("%ld %d %s\n", timestamp, philo->num, msg);
+		pthread_mutex_lock(&philo->rule->p_m);
+		printf("%ld %d %s\n", timestamp, philo->num + 1, msg);
+		pthread_mutex_unlock(&philo->rule->p_m);
 	}
-	pthread_mutex_unlock(&philo->rule->d_m);
-	pthread_mutex_unlock(&philo->rule->p_m);
+	else
+		pthread_mutex_unlock(&philo->rule->d_m);
 }
