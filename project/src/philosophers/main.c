@@ -6,28 +6,28 @@
 /*   By: jaemyu <jaemyu@student.42.fr>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/09/16 00:31:17 by jaemyu            #+#    #+#             */
-/*   Updated: 2025/09/16 00:31:17 by jaemyu           ###   ########.fr       */
+/*   Updated: 2025/10/28 16:14:35 by jaemyu           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-#include <philosophers.h>
-
-void	init(char **path, t_tool *tool)
-{
-	tool->num_of_head = ph_atoi(path[1]);
-	tool->time_to_die = ph_atoi(path[2]);
-	tool->time_to_eat = ph_atoi(path[3]);
-	tool->time_to_sleep = ph_atoi(path[4]);
-	if (path[5])
-		tool->must_eat = ph_atoi(path[5]);
-	
-}
+#include "philosophers.h"
 
 int	main(int ac, char **av)
 {
-	t_tool	*tool;
+	t_tool	tool;
+	t_philo	*philo;
 
-	if (ac < 5)
+	philo = NULL;
+	if (!(ac >= 5 && ac <= 6))
 		return (1);
-	init(av, tool);
+	if (init(av, &tool) || philo_alloc(&philo, &tool) \
+		|| mutex_init(philo, &tool))
+		return (1);
+	pthread_mutex_init(&(tool.p_m), NULL);
+	pthread_mutex_init(&(tool.d_m), NULL);
+	pthread_mutex_init(philo->right, NULL);
+	pthread_mutex_init(philo->left, NULL);
+	thread_run(philo);
+	demise(philo);
+	return (0);
 }
