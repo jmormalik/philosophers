@@ -19,10 +19,10 @@ $(NAME): $(OBJS)
 	@ar -rcs $(LIB)/$(NAME) $^
 
 clean:
-	@rm -f $(OBJS)
+	@rm -f $(OBJS) 
 
 fclean: clean
-	@rm -f $(NAME)
+	@rm -f $(LIB)/$(NAME)
 
 re: fclean all
 
