@@ -6,7 +6,7 @@
 /*   By: jaemyu <jaemyu@student.42.fr>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/09/16 00:42:35 by jaemyu            #+#    #+#             */
-/*   Updated: 2025/10/28 16:33:42 by jaemyu           ###   ########.fr       */
+/*   Updated: 2025/11/09 15:38:38 by jaemyu           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -36,15 +36,19 @@ long	get_time(void)
 
 int	ph_atoi(const char *nptr)
 {
-	int		value;
+	long	value;
+	int		digit;
 
 	value = 0;
 	while ((*nptr >= 9 && *nptr <= 13) || *nptr == 32)
 		nptr++;
 	while (*nptr >= '0' && *nptr <= '9')
 	{
-		value = value * 10 + (*nptr - '0');
+		digit = *nptr - '0';
+		if (value > (2147483647 - digit) / 10)
+			return (0);
+		value = value * 10 + digit;
 		nptr++;
 	}
-	return ((int)(value));
+	return ((int)value);
 }

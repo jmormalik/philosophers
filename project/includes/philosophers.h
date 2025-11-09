@@ -52,7 +52,6 @@ void	philo_init(t_philo *philo, pthread_mutex_t *fork, t_tool *tool, int i);
 int		mutex_init(t_philo *philo, t_tool *tool);
 
 void	sleep_think(t_philo *philo);
-void	eat(t_philo *philo);
 void	right_left(t_philo *philo, int sign);
 void	*routine(void *argv);
 

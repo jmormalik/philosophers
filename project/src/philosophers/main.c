@@ -6,7 +6,7 @@
 /*   By: jaemyu <jaemyu@student.42.fr>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/09/16 00:31:17 by jaemyu            #+#    #+#             */
-/*   Updated: 2025/10/28 16:14:35 by jaemyu           ###   ########.fr       */
+/*   Updated: 2025/11/07 16:09:45 by jaemyu           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -25,8 +25,6 @@ int	main(int ac, char **av)
 		return (1);
 	pthread_mutex_init(&(tool.p_m), NULL);
 	pthread_mutex_init(&(tool.d_m), NULL);
-	pthread_mutex_init(philo->right, NULL);
-	pthread_mutex_init(philo->left, NULL);
 	thread_run(philo);
 	demise(philo);
 	return (0);
