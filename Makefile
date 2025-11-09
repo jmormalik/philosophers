@@ -4,7 +4,7 @@ DIRECTORY = ./project
 
 SOURCE = $(DIRECTORY)/src
 
-PHILOSOPHERS = $(SOURCE)/philosophers
+PHILOSOPHERS = $(SOURCE)/philo
 
 LIBRARY = $(DIRECTORY)/library
 
